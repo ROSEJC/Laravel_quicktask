@@ -6,6 +6,7 @@ namespace App\Models;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Notifications\Notifiable;
 
 class User extends Authenticatable
@@ -48,5 +49,15 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+    public function tasks() {
+        return $this->hasMany(Task::class);
+    }
+    public function roles():BelongsToMany  {
+        return $this->belongsToMany(Role::class);
+    }
+
+    public function fullName(): Attribute {
+       get: fn($value) => $this->attributes['first_name'] . ' ' . $this->attributes['last_name'];
     }
 }

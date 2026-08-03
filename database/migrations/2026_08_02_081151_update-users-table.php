@@ -15,8 +15,8 @@ return new class extends Migration
             $table->string("username");
             $table->string("first_name");
             $table->string("last_name");
-            $table->boolean("is_active");
-            $table->boolean("is_admin");
+            $table->boolean("is_active")->default(true);
+            $table->boolean("is_admin")->default(false);
         });
     }
 
