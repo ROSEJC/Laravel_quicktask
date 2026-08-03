@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Notifications\Notifiable;
-
+use Str;
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
@@ -59,5 +59,8 @@ class User extends Authenticatable
 
     public function fullName(): Attribute {
        get: fn($value) => $this->attributes['first_name'] . ' ' . $this->attributes['last_name'];
+    }
+    public function username(): Attribute {
+       set: fn($value) => Str::slug($value);
     }
 }
