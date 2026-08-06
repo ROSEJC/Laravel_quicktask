@@ -15,7 +15,14 @@
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                         {{ __('Dashboard') }}
                     </x-nav-link>
+                    <x-nav-link :href="route('locale', 'vi')" :active="request()->routeIs('locale.vi')">
+                        {{ __('Tiếng Việt') }}
+                    </x-nav-link>
+                    <x-nav-link :href="route('locale', 'en')" :active="request()->routeIs('locale.en')">
+                        {{ __('English') }}
+                    </x-nav-link>
                 </div>
+                
             </div>
 
             <!-- Settings Dropdown -->

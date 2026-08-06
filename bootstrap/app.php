@@ -14,7 +14,11 @@ return Application::configure(basePath: dirname(__DIR__))
          $middleware->alias([
             'check.admin' => App\Http\Middleware\CheckAdmin::class,
         ]);
+        $middleware->web(append: [
+            \App\Http\Middleware\Localization::class,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //
     })->create();
+ 

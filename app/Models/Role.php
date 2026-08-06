@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Role extends Model
 {
-       public function user(): BelongsToMany {
+    public function user(): BelongsToMany {
         return $this->BelongsToMany(User::class);
     }
 }
