@@ -1,0 +1,17 @@
+{
+  "name": "quickstart",
+  "description": "",
+  "main": "",
+  "authors": [
+    "ROSEJC <trhaidong2005@gmail.com>"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/ROSEJC/Laravel_quicktask",
+  "ignore": [
+    "**/.*",
+    "node_modules",
+    "bower_components",
+    "test",
+    "tests"
+  ]
+}
